@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple distance magic graph on $n$ vertices.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  ∀ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $N_G(v)$ is the open neighborhood of $v$. An ordinary distance magic labeling of $G$ is a bijection $\\ell:V(G)\\to\\{1,\\ldots,n\\}$ for which $\\sum_{u\\in N_G(v)}\\ell(u)$ has the same integer value at every vertex $v$. The graph is distance magic if it admits such a labeling.",
+      "id": "ordinary-distance-magic",
+      "lean_fragment": "    (∃ ℓ : V ≃ {k : ℕ // 1 ≤ k ∧ k ≤ Fintype.card V},\n      ∃ c : ℤ, ∀ v : V, ∑ u ∈ G.neighborFinset v, ((ℓ u).val : ℤ) = c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both irregular and disconnected graphs are allowed.",
+      "id": "graph-scope",
+      "lean_fragment": "  ∀ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n    (∃ ℓ : V ≃ {k : ℕ // 1 ≤ k ∧ k ≤ Fintype.card V},\n      ∃ c : ℤ, ∀ v : V, ∑ u ∈ G.neighborFinset v, ((ℓ u).val : ℤ) = c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite abelian group $\\Gamma$ of order $n$?",
+      "id": "same-order-abelian-group",
+      "lean_fragment": "      ∀ (Γ : Type) (_ : AddCommGroup Γ) (_ : Fintype Γ),\n        Fintype.card Γ = Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such $\\Gamma$, the map $f:V(G)\\to\\Gamma$ must satisfy both of the following conditions for some $\\gamma\\in\\Gamma$.",
+      "id": "map-existence",
+      "lean_fragment": "          ∃ f : V → Γ,\n            (∃ γ : Γ, ∀ v : V, ∑ u ∈ G.neighborFinset v, f u = γ) ∧\n              AddSubgroup.closure (Set.range f) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{u\\in N_G(v)}f(u)=\\gamma\\quad\\text{for every }v\\in V(G)",
+      "id": "common-open-neighborhood-sum",
+      "lean_fragment": "            (∃ γ : Γ, ∀ v : V, ∑ u ∈ G.neighborFinset v, f u = γ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl\\langle f(v)\\mid v\\in V(G)\\bigr\\rangle=\\Gamma",
+      "id": "image-generation",
+      "lean_fragment": "              AddSubgroup.closure (Set.range f) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map may repeat values and may take the zero value.",
+      "id": "repeated-and-zero-values",
+      "lean_fragment": "          ∃ f : V → Γ,\n            (∃ γ : Γ, ∀ v : V, ∑ u ∈ G.neighborFinset v, f u = γ) ∧\n              AddSubgroup.closure (Set.range f) = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc4f37298269597c99ad316dbae55a9a4b27a1eb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the question for all finite simple distance magic graphs and all finite abelian groups of the same order. In the twelve-vertex counterexample, the neighborhood equations force all projected labels into a single proper subgroup of the quotient of order four.",
+      "credit": "Ahmet Batal posed the conjecture and proved the result for regular distance magic graphs when the labeling group needs at most two generators, including all regular distance magic graphs of cube-free order. Trureturing refuted the full conjecture with a twelve-vertex counterexample.",
+      "motivation": "A distance magic labeling balances the sums over the open neighborhoods using distinct integer labels. Batal asked whether the same graph can balance those sums over every finite abelian group of the same order while still generating the group. Allowing repeated labels isolates the generation requirement.",
+      "statement": "Let $G$ be a finite simple distance magic graph on $n$ vertices. Must $G$ admit a generating $\\Gamma$-magic map for every finite abelian group $\\Gamma$ of order $n$?\n\nFor each such $\\Gamma$, the map $f:V(G)\\to\\Gamma$ must satisfy both of the following conditions for some $\\gamma\\in\\Gamma$.\n\n$$\\sum_{u\\in N_G(v)}f(u)=\\gamma\\quad\\text{for every }v\\in V(G),\\qquad \\bigl\\langle f(v)\\mid v\\in V(G)\\bigr\\rangle=\\Gamma.$$\n\nThe map may repeat values and may take the zero value.",
+      "title": "Batal’s generating group distance magic conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖每个有限简单距离魔术图及每个同阶有限阿贝尔群。十二顶点反例的开邻域方程迫使所有投影标签都落在四阶商的同一个真子群中。",
+      "credit": "Ahmet Batal 提出猜想，并证明正则距离魔术图在标号群至多需要两个生成元时满足结论，由此覆盖图阶不被任何素数的立方整除的正则距离魔术图。Trureturing 用一个十二顶点反例否证了完整猜想。",
+      "motivation": "普通距离魔术标号使用互异的整数标签，使各顶点的开邻域和相等。Batal 追问，对每个和图同阶的有限阿贝尔群，是否都能在保持开邻域和相等的同时，由标签生成整个群。允许重复值使问题集中在生成条件上。",
+      "statement": "设 $G$ 是有 $n$ 个顶点的有限简单距离魔术图。对每个阶为 $n$ 的有限阿贝尔群 $\\Gamma$，图 $G$ 是否都存在一个生成性的 $\\Gamma$ 魔术映射？\n\n对每个这样的 $\\Gamma$，所求的映射 $f:V(G)\\to\\Gamma$ 要对某个 $\\gamma\\in\\Gamma$ 同时满足以下两个条件。\n\n$$\\sum_{u\\in N_G(v)}f(u)=\\gamma\\quad\\text{对每个 }v\\in V(G),\\qquad \\bigl\\langle f(v)\\mid v\\in V(G)\\bigr\\rangle=\\Gamma.$$\n\n映射可以取重复值，也可以取零值。",
+      "title": "Batal 的生成群距离魔术猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-171639-BFCA-BatalGeneratingGroupDistanceMagicConjecture",
+  "review_scope": {
+    "boundary_cases": "同阶群存在时图阶至少为一。空图的普通标号前件成立，而群的等阶前件总为假，所以纳入空载体不会改变全称命题的真假。单点图取平凡群的零映射。邻域为空时和为零，重复标签在邻域中按顶点计数。",
+    "correspondence": {
+      "conclusion": "每个符合条件的图和群都应有同一个映射同时满足恒开邻域和与标签生成整个群。固定 Trureturing 反例给出一个符合图前提的十二顶点图及一个同阶阿贝尔群，并证明其中的每个魔术映射都无法生成该群。https://arxiv.org/pdf/2609.05934v1#page=15 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L146 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165",
+      "correspondence": "Lean 以标号及整数公共值的存在作为图的前件，再全称量化群及其结构和有限性。基数等式之后才取映射，结论中的公共值在逐顶点量词之前，生成性取同一映射的全像。固定上游 claim 展开 IsOrdinaryDistanceMagic、IsGammaMagicMap 和 IsGenerating 后得到相同的绑定顺序、条件与结论。https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L25",
+      "definitions": "论文第一节规定有限简单图、开邻域与加法记号。普通距离魔术标号是到一至图阶的双射，开邻域标号和恒定。群值魔术映射有一个公共群值，定义 1.1 中的生成性是由全体标签生成整个群。Lean 分别使用 SimpleGraph、neighborFinset、Equiv 和 AddSubgroup.closure。https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2",
+      "hypotheses": "顶点有限，图简单且具有普通距离魔术标号。原文第 4 页明确说明全猜想的范围包括非正则图，图的定义也容许不连通。群是任意与顶点数同阶的有限阿贝尔群。正则性限制适用于定理 4.6 和推论 4.7。https://arxiv.org/pdf/2609.05934v1#page=4 https://arxiv.org/pdf/2609.05934v1#page=15 https://arxiv.org/pdf/2609.05934v1#page=16",
+      "reviewer": "site-review-j9tJ0BV5ajkXBKfbzFzmo9FJgxsIZP7DJ-EIYrZzidE",
+      "scope": "逐字证据取自冻结英文 README 的原题与定义区及冻结 Target。登记双语正文、来源和归功与业务原稿及原始 PDF 对照。配套 Solution.lean 与固定上游声明作静态接口核对，有限邻接证书按原矩阵复算。https://arxiv.org/pdf/2609.05934v1#page=15 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165",
+      "source_statement": "Ahmet Batal 的预印本 Algebraic characterizations of generating and affinely generating Γ-magic maps and Γ-distance magic labelings on regular graphs，arXiv:2609.05934v1，2026 年 9 月 5 日。第四节猜想 4.4 位于印刷页及 PDF 第 15 页。冻结 README 第 5 至 11 行展开原问，第 15 行记录出处。https://arxiv.org/pdf/2609.05934v1#page=15"
+    },
+    "dependencies": "冻结 Target 只导入 Mathlib，并使用有限类型、简单图和邻域有限和、整数嵌入及加法子群闭包。配套 Solution.lean 固定 Trureturing 的 2e51c23e4a38f3bd4de097f35feef5be655f4726，将目标否定改写为该模块 claim 的否定并引用 result。https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L40 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165",
+    "domains": "有限顶点载体上的无重边无自环无向图，含非正则和不连通的情形。普通标号及其整数邻域和、同阶有限加法阿贝尔群及其群值邻域和分别按各自定义量化。",
+    "nonvacuity": "无边三顶点图具有普通距离魔术标号。对同阶循环群可取零、零、一个生成元。十二顶点反例同样满足图与群的前提，但其二元商上的标签落在一条至多一维的子空间中。",
+    "preparer": "site-publication-dc4f37298269597c99ad316dbae55a9a4b27a1eb",
+    "reviewer": "site-review-j9tJ0BV5ajkXBKfbzFzmo9FJgxsIZP7DJ-EIYrZzidE",
+    "source_sha256": "03f9ab92de2c9d084f41782970b375a3a990005e3b92a9d27d8b08d84ee27edb",
+    "target_digest": "c1c32548d400228008074175861e158fc80c6e712c3c4862eec0f5b75ac37233"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ahmet Batal"
+    ],
+    "locator": "Section Four, Conjecture Four dot Four, page fifteen. The definitions of distance magic and generation appear in Section One on page two.",
+    "path": "README.md",
+    "prior_credit": "Batal proved the conjecture for regular distance magic graphs when the labeling group is generated by at most two elements, and hence for regular distance magic graphs of cube-free order. Trureturing later refuted the full conjecture with a twelve-vertex counterexample.",
+    "revision": "dc4f37298269597c99ad316dbae55a9a4b27a1eb",
+    "sha256": "03f9ab92de2c9d084f41782970b375a3a990005e3b92a9d27d8b08d84ee27edb"
+  },
+  "source_digest": "03f9ab92de2c9d084f41782970b375a3a990005e3b92a9d27d8b08d84ee27edb",
+  "sources": {
+    "README.md": {
+      "sha256": "03f9ab92de2c9d084f41782970b375a3a990005e3b92a9d27d8b08d84ee27edb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n    (∃ ℓ : V ≃ {k : ℕ // 1 ≤ k ∧ k ≤ Fintype.card V},\n      ∃ c : ℤ, ∀ v : V, ∑ u ∈ G.neighborFinset v, ((ℓ u).val : ℤ) = c) →\n      ∀ (Γ : Type) (_ : AddCommGroup Γ) (_ : Fintype Γ),\n        Fintype.card Γ = Fintype.card V →\n          ∃ f : V → Γ,\n            (∃ γ : Γ, ∀ v : V, ∑ u ∈ G.neighborFinset v, f u = γ) ∧\n              AddSubgroup.closure (Set.range f) = ⊤\n",
+    "state": "preparing",
+    "target_digest": "c1c32548d400228008074175861e158fc80c6e712c3c4862eec0f5b75ac37233"
+  },
+  "target_id": "proposition"
+}

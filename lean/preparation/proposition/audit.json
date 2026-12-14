@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点类型、单顶点类型及无边图都可形成简单图。题中群阶条件会单独处理空顶点情形。",
+      "clause": "finite-simple-graph",
+      "conclusion": "任何有限简单图都可在某个有限载体上表示，其阶是载体的基数。即使原载体的宇宙层级较高，也可重编号为 Fin n，沿双射搬运图、群和标号，因此 Type 足以表示题中的有限对象。",
+      "definitions": "SimpleGraph V 的邻接关系对称且无自环。每对顶点只由一个邻接命题决定是否相连，因此没有重边。DecidableRel 提供该命题的逐对判定。",
+      "dependencies": "使用 Mathlib 的 Fintype、SimpleGraph、DecidableRel 和 Fintype.card。",
+      "hypotheses": "有限性作用在顶点类型上。有限简单图可在经典数学中为邻接配备可判定性，这个参数使邻域可写成有限集。距离魔术性的正式前提紧接在目标第 7 至 8 行。",
+      "nonvacuity": "单个顶点的无边图是有限简单图。固定反例也给出十二个顶点的对称无环邻接关系。",
+      "quantifiers": "对每个顶点类型 V、其 Fintype 实例、V 上的简单图 G 和邻接的可判定实例作全称量化。顶点数 n 由 Fintype.card V 确定。",
+      "scope_and_credit": "冻结 README 第 5 行首句与 Target 第 6 行对应。简单图的约定见 Batal 第 1 页，图阶的量词见第 15 页。https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无边图的每个邻域和为零。空图的标号区间与顶点集同为空，逐顶点等式空真。图含边时某个顶点的和必为正，因此满足此前件的图在含边时没有孤立点。",
+      "clause": "ordinary-distance-magic",
+      "conclusion": "任何普通距离魔术标号和它的公共整数和都给出该前件的见证，反过来该前件的见证就是普通距离魔术标号。原题只以标号存在性为前提，后续的群值映射可独立选取。",
+      "definitions": "子类型 {k : ℕ // 1 ≤ k ∧ k ≤ Fintype.card V} 是闭整数区间一到 n 的自然数表示。V ≃ 该子类型提供双射。将标号的值嵌入 ℤ 后求和。G.neighborFinset v 恰枚举与 v 邻接的顶点。",
+      "dependencies": "使用 Equiv、自然数子类型、整数强制转换和 G.neighborFinset 上的 Finset.sum。固定实现显式构造双射并核验各行和。",
+      "hypotheses": "顶点有限且邻接可判定，使开邻域可枚举。双射覆盖从一到 n 的每个标签恰一次，并为所有顶点共用同一个 c。",
+      "nonvacuity": "固定反例按顶点顺序用一到十二作标号，十二个开邻域的整数和都是二十五。左端也可在自然数中算出，再经保和的自然数嵌入得到整数等式。",
+      "quantifiers": "对已固定的图，存在一个标号双射 ℓ，存在一个依赖于该标号的整数 c，使每个 v 的开邻域和都为 c。整个存在命题作蕴含的前件。",
+      "scope_and_credit": "冻结 README 第 19 行前三句与 Target 第 7 至 8 行对应。普通距离魔术标号取自 Batal 第 2 页。Trureturing 给出反例的标号见证。https://arxiv.org/pdf/2609.05934v1#page=2 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L70",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不连通图仍须有一个全图公共的整数邻域和，群值条件也同样跨越所有分支。",
+      "clause": "graph-scope",
+      "conclusion": "一旦具备普通距离魔术标号，非正则图和不连通图也落在结论的全称范围内。删去非正则图会改变题目并排除登记所引的十二顶点反例。",
+      "definitions": "正则性要求各顶点度数相等，连通性要求顶点之间存在路径。两者均可从 SimpleGraph 的邻接关系考察。",
+      "dependencies": "用图参数和前件的完整绑定核对范围，并用固定邻接矩阵的行检验见证。",
+      "hypotheses": "图参数仅受有限、简单与普通距离魔术条件约束。可判定性允许枚举邻点，在经典有限图上自动可取。",
+      "nonvacuity": "三顶点无边图有三个连通分支，普通标号的邻域和全为零。固定反例的第一与第二个顶点分别有五和四个邻点，同时具有公共和二十五。",
+      "quantifiers": "全称图量词覆盖一切满足该前件的有限简单图，图的各顶点度数及连通分支可随图而变。",
+      "scope_and_credit": "冻结 README 第 19 行的图范围句与 Target 第 6 至 8 行对应。Batal 第 4 页明确说明猜想的图范围，第 16 页的定理和推论各有正则性假设。https://arxiv.org/pdf/2609.05934v1#page=4 https://arxiv.org/pdf/2609.05934v1#page=16 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L52",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "群有零元，故任何有限群的阶至少为一。n 为零时等阶前件不成立，n 为一时同阶群为平凡群。",
+      "clause": "same-order-abelian-group",
+      "conclusion": "对于每个满足等阶条件的 Γ 都必须存在相应的群值映射。选取一个同阶群即可检验这条全称结论的一个实例。",
+      "definitions": "AddCommGroup Γ 表示加法阿贝尔群，Fintype Γ 给出有限载体。Fintype.card Γ = Fintype.card V 表示群阶等于顶点数。",
+      "dependencies": "使用 Fintype.card、AddCommGroup 及有限直积的基数乘法公式。",
+      "hypotheses": "任意群同构类型都可取为 Γ。群可和顶点有不同的载体，基数等式只约束二者的元素数。",
+      "nonvacuity": "十二顶点图可取二阶循环群、二阶循环群和三阶循环群的直积，群阶为十二，含有阶为四的二元向量群商。",
+      "quantifiers": "在固定图且其普通标号存在后，对每个 Γ、加法交换群结构和有限性实例全称量化，再以 Γ 和 V 的基数等式作前提。",
+      "scope_and_credit": "冻结 README 第 5 行的群量词与 Target 第 9 至 10 行对应。Batal 第 15 页对每个等阶阿贝尔群提出要求。https://arxiv.org/pdf/2609.05934v1#page=15 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L48 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L172",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定群的不同映射可以有不同的公共值。在非空图上给定 f 后，任取一个顶点的邻域和即确定公共值。",
+      "clause": "map-existence",
+      "conclusion": "冻结文本要求至少一个同时满足两个条件的映射。可以按图与群分别选择映射和公共值。",
+      "definitions": "V → Γ 是任意总函数。合取左项是存在 γ 的恒和条件，右项是 f 的全像生成条件。由于 Γ 有零元，将 γ 的存在量词移到这两个条件外仍表达同一要求。",
+      "dependencies": "使用存在量词、函数类型和命题合取。魔术值与生成条件的含义分别来自定义 1.1 前的公式及定义 1.1 本身。",
+      "hypotheses": "本条在等阶前提之后，且没有从普通标号到 f 的构造约束。Γ 的群结构同时提供求和与生成所需的运算。",
+      "nonvacuity": "取三顶点无边图和三阶循环群，映射的三个值可依次为零、零、一个生成元，两条件同时成立。",
+      "quantifiers": "对于每一固定且符合条件的 G 和 Γ，存在一个 f，魔术性和生成性均针对同一个 f。在魔术性子命题中再取公共值 γ。",
+      "scope_and_credit": "冻结 README 第 7 行与 Target 第 11 至 13 行对应。共同见证取自 Batal 第 2 页与第 15 页。https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空邻域的群和为零。有孤立点时任何魔术映射的公共值为零。不连通图的公共值须在各分支间一致。",
+      "clause": "common-open-neighborhood-sum",
+      "conclusion": "该等式就是原文的 Γ 魔术条件。它允许任意由 f 实现的公共群值，包括零。",
+      "definitions": "G.neighborFinset v 是开邻域的有限枚举，循环中每个邻点贡献一次 f u。加法交换性使该和与枚举次序无关。",
+      "dependencies": "用 Mathlib 的 SimpleGraph.neighborFinset、Finset.sum 和加法交换群。加法同态保有限和，因此可将固定反例的恒和方程投影到二元域。",
+      "hypotheses": "沿用给定的图与群结构，对所有顶点施加恒和。公共值在 Γ 内，等式在 Γ 中计算。",
+      "nonvacuity": "三顶点无边图的所有邻域都是空集，任意映射都具有公共值零。四边形图的普通标号可令两对相对顶点分别取一与四、二与三，模四化后给出公共值一的群魔术映射。",
+      "quantifiers": "固定 f 后先存在 γ ∈ Γ，再对所有 v ∈ V 比较其邻域和。γ 在逐顶点量词之外，所以全图共用一个值。",
+      "scope_and_credit": "冻结 README 第 9 行前半与 Target 第 12 行对应。Batal 的 Γ 魔术映射定义见第 1 至 2 页。https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L110",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群的任意标签像都生成该群。在非平凡群中全零标签的闭包是零子群。",
+      "clause": "image-generation",
+      "conclusion": "闭包等于顶子群精确表达 Batal 定义 1.1 的普通生成。固定反例中若映射为魔术映射，标签都落入一个非零同态的核，生成闭包也受同一个真子群约束。",
+      "definitions": "Set.range f 是全部实际标签的集合。AddSubgroup.closure 是包含该集合的最小加法子群，⊤ 是整个 Γ。",
+      "dependencies": "使用 AddSubgroup.closure、Set.range 和顶子群。固定反例调用 AddSubgroup.closure_le，将逐标签的核成员关系推广到整个生成闭包。",
+      "hypotheses": "生成性同魔术性合取。生成运算从各个标签出发，可取整数系数组合，因而重复列出的标签只对邻域和保留其顶点重数。",
+      "nonvacuity": "三阶循环群中零、零、一个生成元的全像生成整个群。十二顶点反例中二元投影的所有标签都在同一至多二元素的子群中，四元素的商因此无法由投影像生成。",
+      "quantifiers": "对选出的同一个 f，由所有顶点的像组成集合再取加法子群生成。等于顶子群要求每个群元素都在所生成的子群中。",
+      "scope_and_credit": "冻结 README 第 9 行后半与 Target 第 13 行对应。普通生成由 Batal 第 2 页定义 1.1 给出，真子群障碍见 Trureturing 第 146 至 162 行。https://arxiv.org/pdf/2609.05934v1#page=2 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L146",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点无边图的唯一同阶群是平凡群，唯一映射的输出为零，满足全命题。非平凡群上的全零输出满足恒和但生成闭包为零子群。",
+      "clause": "repeated-and-zero-values",
+      "conclusion": "允许重复值和零值与原文从双射放宽到普通生成的定义一致。重复值的候选映射只要同时达成恒和与生成即可作见证。",
+      "definitions": "函数箭头允许不同输入映到同一值，群零元是正常的输出元素。邻域求和按顶点进行，生成子群按标签值的集合进行。",
+      "dependencies": "结论使用 V → Γ、邻域的有限求和与映射全像的加法子群闭包。",
+      "hypotheses": "普通标号处的双射条件只用于图的前件。结论给 f 的条件恰为恒和与其像生成。",
+      "nonvacuity": "三顶点无边图上，三阶循环群的零、零、一个生成元同时展示重复值与零值均可用。",
+      "quantifiers": "存在量词的候选域是所有 V → Γ，共同值和生成性检查在这一候选域上施加。",
+      "scope_and_credit": "冻结 README 第 11 行与 Target 第 11 至 13 行对应。Batal 第 2 页从任意群值映射定义魔术性，并以全像生成定义生成性。https://arxiv.org/pdf/2609.05934v1#page=2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "524a41d0f5911be971459013432d7ba2f0bdfa7bce008d5c1b6e4bc9ed8fd42a",
+  "repository": "lean4human/L4H-20261214-171639-BFCA-BatalGeneratingGroupDistanceMagicConjecture",
+  "reviewer_operation": "site-review-j9tJ0BV5ajkXBKfbzFzmo9FJgxsIZP7DJ-EIYrZzidE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理登记的永久题号为 L4H-20261214-171639-BFCA-BatalGeneratingGroupDistanceMagicConjecture。审查回执与管理登记均为修订 1，冻结提交为 dc4f37298269597c99ad316dbae55a9a4b27a1eb。业务请求的英文标题、陈述、假设与出处同登记及冻结 README 的相应段落逐字一致，登记双语内容在业务原稿基础上增加了学科元数据。冻结 Target 与业务请求及登记解码后的 Lean 文本逐字节相同，含末尾换行。目标的 SHA-256 为 c1c32548d400228008074175861e158fc80c6e712c3c4862eec0f5b75ac37233，与冻结坐标一致。\n\n核对的原始 PDF 为 arXiv:2609.05934v1，SHA-256 为 e1ebe9e7a3de7b1ebdf6788efd5d9d4156c35223908bbfd82289ba8c36106afc，与 identity.json 一致。作者栏和 PDF 元数据均署名 Ahmet Batal。第 15 页第四节原文为 “Conjecture 4.4. Let G be a distance magic graph of order n. Then, for every abelian group Γ of order n, the graph G admits a generating Γ-magic map.” 第 1 至 2 页引言给定有限简单图、有限阿贝尔群、开邻域和普通距离魔术标号，定义 1.1 指明全标签的生成性，第 4 页明确说明猜想的图范围。由这些段落展开出的量词与冻结 README 及 Target 一致。https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=4 https://arxiv.org/pdf/2609.05934v1#page=15\n\n登记的 original-conjecture 指向 Batal 第一版猜想 4.4。其个人归功还包括第 16 页定理 4.6 的两生成元情形及推论 4.7 的无立方因子图阶情形，这两项都以正则距离魔术图为前提。第一版第 4 页另述 Cichacz 与 Froncek 的群距离魔术猜想及 Batal 构造的二十七阶仿射生成反例。本题归功对应发表于该讨论之后、以普通生成定义陈述的 Batal 猜想。登记中的 prior-solution 指向固定 Trureturing 声明 result，Blueprint 将其标为 refuted 和 std3。https://arxiv.org/pdf/2609.05934v1#page=4 https://arxiv.org/pdf/2609.05934v1#page=15 https://arxiv.org/pdf/2609.05934v1#page=16 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/Blueprint/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.md\n\n固定档案、Lean 模块、Blueprint 和 Golden 快照的 SHA-256 与 identity.json 的四项记录相符，原档案的 Git blob 为 54b28768372b63b586bc543501b0ab0d02051e35。业务 Solution.lean 用 change 将 ¬ wishpool_target_prop 改为 ¬ claim，并 exact result。静态展开上游的三个定义给出目标的同一命题。此处的实现核对包括源码接口、数学论证和有限证书复算。https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L25 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165\n\n从固定模块的两组行掩码复算对称性、零对角、十二行的整数和全为二十五、二元矩阵左逆 LA = I 和奇偶向量关系 Ap = 1。顶点一、二的度分别为五和四。取标号群为两个二阶循环群和一个三阶循环群的直积。若一个魔术映射的常数投影到前两个因子为 g，每个坐标向量 x 都满足 Ax = c1，其中 c 是 g 的相应坐标。由左逆及 Ap = 1 得 x = cp，故每个投影标签为零或 g，属于四元素商中的真子群。满射将生成集送到生成集，所以不存在生成性魔术映射。Lean 实现从该二元投影选取湮灭 g 的非零线性泛函，以其核表达同一障碍。https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L52 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L90 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L110 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L146\n\n格式沿用给定 Ateş 参考件，并与 Yoshida 六边图题实际接受的请求交叉核对。该请求的审核回执为 HTTP 200，后续回读为 submitted，披露回执为 accepted，且其 requestDigest 与移除 agentDisclosure 后的规范 JSON 摘要相符。此证据沿用其 review_scope、双语三字段纯文字 reading、逐字证据对及 supported 和 matches 的逐条审计结构。",
+  "source_digest": "03f9ab92de2c9d084f41782970b375a3a990005e3b92a9d27d8b08d84ee27edb",
+  "target_id": "proposition"
+}
